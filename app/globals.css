@@ -285,7 +285,7 @@ button {
 }
 
 .chip--tinted {
-  color: var(--c, var(--accent));
+  color: var(--c-text, var(--accent));
   border-color: color-mix(in srgb, var(--c, var(--accent)) 30%, transparent);
   background: color-mix(in srgb, var(--c, var(--accent)) 8%, transparent);
 }
@@ -1011,7 +1011,7 @@ button {
   font-size: 0.75rem;
 }
 
-.project-card__meta span:first-child { color: var(--c); }
+.project-card__meta span:first-child { color: var(--c-text); }
 
 .project-card__title {
   display: flex;
@@ -1690,7 +1690,7 @@ button {
 .feature__num {
   flex-shrink: 0;
   padding-top: 3px;
-  color: var(--c);
+  color: var(--c-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }

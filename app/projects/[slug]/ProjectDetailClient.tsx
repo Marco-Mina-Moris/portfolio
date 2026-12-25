@@ -85,7 +85,7 @@ export default function ProjectDetailClient({ project }: { project: ProjectData 
     }, [lightbox]);
 
     return (
-        <div style={{ "--c": project.color } as React.CSSProperties}>
+        <div style={{ "--c": project.color, "--c-text": project.labelColor ?? project.color } as React.CSSProperties}>
             <ScrollProgress />
 
             <header className="pd-header">

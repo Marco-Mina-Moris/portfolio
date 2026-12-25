@@ -4,6 +4,8 @@ export interface ProjectItem {
     slug: string;
     name: string;
     color: string;
+    /** Lighter version of color for small text in the dark theme. Only needed when color is under 4.5:1 there. */
+    labelColor?: string;
     year: string;
     description: string;
     tech: string[];
@@ -208,7 +210,7 @@ export const projects: ProjectData[] = [
             "/images/projects/screenshots/murshid.png",
         ],
         meshColors: ["rgba(37,99,235,0.8)", "rgba(11,30,60,0.6)", "rgba(59,130,246,0.4)"],
-        color: "#2563EB", label: "Education & Scheduling", year: "2026", name: "Murshid (مُرشد)",
+        color: "#2563EB", labelColor: "#3B82F6", label: "Education & Scheduling", year: "2026", name: "Murshid (مُرشد)",
         isFreelance: true,
         objectPosition: "top",
         description: "University scheduling & guidance app with bilingual AR/EN support, real-time professor alerts, Supabase backend, and MVVM architecture using Flutter & GetX.",
