@@ -6,10 +6,10 @@ export type Theme = "light" | "dark";
 export const THEME_KEY = "theme";
 
 /**
- * Runs in <head> before first paint: saved choice, else the system preference.
+ * Runs in <head> before first paint: dark for everyone, unless the visitor chose light before.
  * Keeps the page from flashing the wrong theme on load.
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
+export const themeInitScript = `(function(){try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})();`;
 
 function applyTheme(next: Theme) {
     document.documentElement.dataset.theme = next;
