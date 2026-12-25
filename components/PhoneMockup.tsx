@@ -6,8 +6,11 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { BatteryFull, ChevronLeft, ChevronRight, Play, Signal, Wifi } from "lucide-react";
 import { EASE } from "./Reveal";
 
-/** Logical viewport the live Flutter build is laid out at, then scaled down to fit the frame. */
-const DEVICE_WIDTH = 390;
+/**
+ * Logical viewport the live Flutter build is laid out at, then scaled down to fit the frame.
+ * 360 (the most common Android width) keeps apps a little larger in the frame than 390 would.
+ */
+const DEVICE_WIDTH = 360;
 const SWIPE_THRESHOLD = 60;
 
 interface PhoneMockupProps {

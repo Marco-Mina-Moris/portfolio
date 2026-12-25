@@ -2655,6 +2655,65 @@ button {
 }
 
 /* ═══════════════════════════════════════════════════════
+   PHONE MOCKUP — LAPTOP / DESKTOP (≥ 1024px)
+   The phone fills the viewport height under the sticky header (as big as it can be while
+   fully visible), arrows sit beside it instead of below, and it grows on wide screens.
+   Phone height ≈ 2.164 × width − 26px (390×844 screen plus bezel).
+   ═══════════════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  .pd-body {
+    --phone-max: 340px;
+    grid-template-columns: minmax(0, 1fr) calc(var(--phone-max) + 120px);
+    gap: 56px;
+  }
+
+  .pd-phone {
+    position: sticky;
+    top: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100svh - 80px);
+  }
+
+  .pd-phone .phone-panel {
+    /* 136px = header offset 72 + tabs 44 + gap 12 + bottom 8 */
+    --phone-w: min(var(--phone-max), calc((100svh - 136px + 26px) / 2.164));
+    position: relative;
+    gap: 12px;
+  }
+
+  .pd-phone .phone-tabs .filter { min-height: 36px; padding: 6px 14px; }
+
+  /* Slimmer bezel on desktop: a few more pixels for the app itself. */
+  .pd-phone .phone { --bezel: 8px; border-radius: 48px; }
+  .pd-phone .phone__screen { border-radius: 40px; }
+
+  /* Arrows beside the phone, vertically centred on it; dots and hint hidden to save height. */
+  .pd-phone .phone-controls { display: contents; }
+  .pd-phone .phone-dots,
+  .pd-phone .phone-caption { display: none; }
+
+  .pd-phone .phone-controls > .icon-btn {
+    position: absolute;
+    top: calc(56px + (var(--phone-w) * 2.164 - 26px) / 2);
+    transform: translateY(-50%);
+  }
+
+  .pd-phone .phone-controls > .icon-btn:hover { transform: translateY(calc(-50% - 2px)); }
+  .pd-phone .phone-controls > .icon-btn:first-child { right: calc(100% + 14px); }
+  .pd-phone .phone-controls > .icon-btn:last-child { left: calc(100% + 14px); }
+}
+
+@media (min-width: 1440px) {
+  .pd-body { --phone-max: 380px; }
+}
+
+@media (min-width: 1680px) {
+  .pd-body { --phone-max: 420px; }
+}
+
+/* ═══════════════════════════════════════════════════════
    PHONE LAYOUT (≤ 639px)
    ═══════════════════════════════════════════════════════ */
 /* Clip (not hide) horizontal overflow from decorative glows, so phones never zoom the page out. */
