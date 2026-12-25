@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import { restoreTheme } from "./ThemeToggle";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
+    useLayoutEffect(restoreTheme, []);
+
     // Feeds the cursor position to whichever .card is under it, for the CSS border spotlight.
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

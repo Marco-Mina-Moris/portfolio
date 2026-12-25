@@ -20,6 +20,22 @@ function applyTheme(next: Theme) {
     }
 }
 
+/**
+ * If React has to rebuild the page while hydrating, it drops the data-theme that the inline script set.
+ * Runs on mount to put the visitor's theme back before the next paint.
+ */
+export function restoreTheme() {
+    const root = document.documentElement;
+    if (root.dataset.theme) return;
+    let saved: string | null = null;
+    try {
+        saved = localStorage.getItem(THEME_KEY);
+    } catch {
+        /* storage blocked: stay on the dark default */
+    }
+    root.dataset.theme = saved === "light" ? "light" : "dark";
+}
+
 /** Sun/moon button. Both icons are rendered and CSS shows the right one, so server and client markup match. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
     const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {

@@ -71,7 +71,7 @@ export function CountUp({ to, duration = 1.6, delay = 0 }: { to: number; duratio
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once: true, margin: "-40px" });
     const reduce = useReducedMotion();
-    const [value, setValue] = useState(reduce ? to : 0);
+    const [value, setValue] = useState(0);
 
     useEffect(() => {
         if (!inView || reduce) return;
@@ -79,7 +79,8 @@ export function CountUp({ to, duration = 1.6, delay = 0 }: { to: number; duratio
         return () => controls.stop();
     }, [inView, reduce, to, duration, delay]);
 
-    return <span ref={ref}>{value}</span>;
+    // Always 0 on the first render, so it matches the server markup even with reduced motion.
+    return <span ref={ref}>{reduce && inView ? to : value}</span>;
 }
 
 /* ──────────────────────────────────────────────────────────────

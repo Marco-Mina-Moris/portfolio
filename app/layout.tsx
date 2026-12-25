@@ -47,10 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // data-theme is set by the inline script before paint (dark is the CSS default), so html differs from the server markup on purpose.
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable} ${interTight.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body>
+        {/* First in body, not in a manual <head>: that made React occasionally fail to hydrate on uncached loads. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Backdrop />
         <Providers>{children}</Providers>
         <Analytics />
