@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "@/components/Providers";
 import Backdrop from "@/components/Backdrop";
+import { themeInitScript } from "@/components/ThemeToggle";
 import { site } from "@/lib/site-data";
 import "./globals.css";
 
@@ -44,8 +45,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} ${interTight.variable}`}>
+    // data-theme is set by the inline script before paint (dark is the CSS default), so html differs from the server markup on purpose.
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable} ${interTight.variable}`}>
       <body>
+        {/* First in body, not in a manual <head>: that made React occasionally fail to hydrate on uncached loads. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Backdrop />
         <Providers>{children}</Providers>
         <Analytics />

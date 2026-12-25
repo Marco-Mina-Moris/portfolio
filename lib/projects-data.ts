@@ -29,6 +29,8 @@ export interface ProjectData extends ProjectItem {
     screens?: string[];
     /** Path to a Flutter Web build that runs live inside the phone mockup, e.g. /demos/<slug>/index.html */
     demoUrl?: string;
+    /** Width the live app is laid out at. Default 360; set 390 for apps that cut off their own content at 360. */
+    demoWidth?: number;
     /** Status bar / home indicator colors [top, bottom] for live apps without screenshots to sample from. */
     phoneBars?: [string, string];
 }
@@ -48,6 +50,7 @@ export const projects: ProjectData[] = [
         featured: false,
         github: "https://github.com/Marco-Mina-Moris/Do-Cafe",
         demoUrl: "/demos/do-cafe/index.html",
+        demoWidth: 390,
         screens: ["01-onboarding", "02-home", "03-picks", "04-menu", "05-product"].map((s) => `/images/projects/do-cafe/screens/${s}.webp`),
         objectPosition: "top",
         description: 'Cafe ordering app for "Do. Cafe - Coffee & More" with Takeaway, Dine-in, and Delivery flows, real Laravel/Sanctum backend, wishlist, saved addresses, and Paymob in-app payment.',
@@ -199,6 +202,7 @@ export const projects: ProjectData[] = [
         slug: "murshid",
         phoneBars: ["#023567", "#F8F9FA"],
         demoUrl: "/demos/murshid/index.html",
+        demoWidth: 390,
         coverImage: "/images/projects/murshid.png",
         screenshots: [
             "/images/projects/screenshots/murshid.png",
@@ -223,6 +227,7 @@ export const projects: ProjectData[] = [
         slug: "scorepulse",
         phoneBars: ["#0D1B2A", "#0C1927"],
         demoUrl: "/demos/scorepulse/index.html",
+        demoWidth: 390,
         coverImage: "/images/projects/scorepulse.png",
         screenshots: [
             "/images/projects/screenshots/scorepulse.png",
@@ -244,6 +249,7 @@ export const projects: ProjectData[] = [
     {
         slug: "food-delivery",
         demoUrl: "/demos/food-delivery/index.html",
+        demoWidth: 390,
         coverImage: "/images/projects/food-delivery.png",
         screenshots: [
             "/images/projects/screenshots/food-delivery.png",
@@ -287,6 +293,7 @@ export const projects: ProjectData[] = [
     {
         slug: "evently",
         demoUrl: "/demos/evently/index.html",
+        demoWidth: 390,
         coverImage: "/images/projects/evently.png",
         screenshots: [
             "/images/projects/screenshots/evently.png",
@@ -318,6 +325,7 @@ export const projects: ProjectData[] = [
         tech: ["Flutter", "Dart", "HTTP", "REST API"],
         featured: false, github: "https://github.com/Marco-Mina-Moris/News.git",
         demoUrl: "/demos/news/index.html",
+        demoWidth: 390,
         screens: ["01-home", "02-sports", "03-menu"].map((s) => `/images/projects/news/screens/${s}.webp`),
         features: [
             "News aggregation from multiple global sources via REST API",

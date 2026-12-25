@@ -6,8 +6,12 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { BatteryFull, ChevronLeft, ChevronRight, Play, Signal, Wifi } from "lucide-react";
 import { EASE } from "./Reveal";
 
-/** Logical viewport the live Flutter build is laid out at, then scaled down to fit the frame. */
-const DEVICE_WIDTH = 390;
+/**
+ * Logical viewport the live Flutter build is laid out at, then scaled down to fit the frame.
+ * 360 (the most common Android width) keeps apps a little larger in the frame than 390 would.
+ * Apps that don't fit at 360 override it with demoWidth in projects-data.
+ */
+const DEFAULT_DEVICE_WIDTH = 360;
 const SWIPE_THRESHOLD = 60;
 
 interface PhoneMockupProps {
@@ -15,12 +19,13 @@ interface PhoneMockupProps {
     color: string;
     screens: string[];
     demoUrl?: string;
+    demoWidth?: number;
     bars?: [string, string];
 }
 
 type Mode = "screens" | "live";
 
-export default function PhoneMockup({ name, color, screens, demoUrl, bars }: PhoneMockupProps) {
+export default function PhoneMockup({ name, color, screens, demoUrl, demoWidth = DEFAULT_DEVICE_WIDTH, bars }: PhoneMockupProps) {
     const hasScreens = screens.length > 0;
     // The running app is the point; screenshots are the fallback (and the only option without a web build).
     const [mode, setMode] = useState<Mode>(demoUrl ? "live" : "screens");
@@ -45,7 +50,7 @@ export default function PhoneMockup({ name, color, screens, demoUrl, bars }: Pho
                 </div>
             )}
 
-            {mode === "screens" ? <ScreensView name={name} screens={screens} /> : <LiveView name={name} demoUrl={demoUrl!} poster={screens[0]} bars={bars} />}
+            {mode === "screens" ? <ScreensView name={name} screens={screens} /> : <LiveView name={name} demoUrl={demoUrl!} width={demoWidth} poster={screens[0]} bars={bars} />}
         </div>
     );
 }
@@ -211,7 +216,7 @@ function ScreensView({ name, screens }: { name: string; screens: string[] }) {
 const AUTO_LAUNCH_MIN_WIDTH = 1024;
 const FIRST_FRAME_TIMEOUT = 20000;
 
-function LiveView({ name, demoUrl, poster, bars }: { name: string; demoUrl: string; poster?: string; bars?: [string, string] }) {
+function LiveView({ name, demoUrl, width, poster, bars }: { name: string; demoUrl: string; width: number; poster?: string; bars?: [string, string] }) {
     const screenRef = useRef<HTMLDivElement>(null);
     const [run, setRun] = useState(0); // 0 = not launched yet; bumping it remounts the iframe (restart)
     const [ready, setReady] = useState(false);
@@ -229,7 +234,7 @@ function LiveView({ name, demoUrl, poster, bars }: { name: string; demoUrl: stri
         const el = screenRef.current;
         if (!el) return;
         const update = () => {
-            const s = el.clientWidth / DEVICE_WIDTH;
+            const s = el.clientWidth / width;
             setScale(s);
             setHeight(el.clientHeight / s);
         };
@@ -237,7 +242,7 @@ function LiveView({ name, demoUrl, poster, bars }: { name: string; demoUrl: stri
         const ro = new ResizeObserver(update);
         ro.observe(el);
         return () => ro.disconnect();
-    }, []);
+    }, [width]);
 
     // On desktop the phone sits beside the case study, so start the app as soon as it scrolls into view.
     // On small screens wait for a tap, so visitors on mobile data don't download a whole app unasked.
@@ -279,7 +284,7 @@ function LiveView({ name, demoUrl, poster, bars }: { name: string; demoUrl: stri
                             src={demoUrl}
                             title={`${name} — live Flutter app`}
                             className="phone__iframe"
-                            style={{ width: DEVICE_WIDTH, height, transform: `scale(${scale})` }}
+                            style={{ width, height, transform: `scale(${scale})` }}
                             onLoad={onFrameLoad}
                             allow="clipboard-write; geolocation"
                         />
