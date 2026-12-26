@@ -331,6 +331,7 @@ export const projects: ProjectData[] = [
         featured: false, github: "https://github.com/Marco-Mina-Moris/News.git",
         demoUrl: "/demos/news/index.html",
         demoWidth: 390,
+        demoNote: "Sample articles, not real news.",
         screens: ["01-home", "02-sports", "03-menu"].map((s) => `/images/projects/news/screens/${s}.webp`),
         features: [
             "News aggregation from multiple global sources via REST API",

@@ -30,10 +30,11 @@ export default function PhoneMockup({ name, color, screens, demoUrl, demoWidth =
     const hasScreens = screens.length > 0;
     // The running app is the point; screenshots are the fallback (and the only option without a web build).
     const [mode, setMode] = useState<Mode>(demoUrl ? "live" : "screens");
+    const hasTabs = hasScreens && !!demoUrl;
 
     return (
-        <div className="phone-panel" style={{ "--c": color } as React.CSSProperties}>
-            {hasScreens && demoUrl && (
+        <div className={`phone-panel${hasTabs && demoNote ? " phone-panel--tabs-note" : ""}`} style={{ "--c": color } as React.CSSProperties}>
+            {hasTabs && (
                 <div className="filters phone-tabs" role="tablist" aria-label={`${name} preview mode`}>
                     {(["live", "screens"] as const).map((m) => (
                         <button

@@ -2686,6 +2686,9 @@ button {
     gap: 12px;
   }
 
+  /* The note under the phone needs another 24px when the tabs are there too. */
+  .pd-phone .phone-panel--tabs-note { --phone-w: min(var(--phone-max), calc((100svh - 160px + 26px) / 2.164)); }
+
   .pd-phone .phone-tabs .filter { min-height: 36px; padding: 6px 14px; }
 
   /* Slimmer bezel on desktop: a few more pixels for the app itself. */
