@@ -10,7 +10,6 @@ const UPSTREAMS: Record<string, string> = {
     "bright-star": "https://admin.brightstar-egy.com",
     daniella: "https://admin.daniella-eg.com",
     news: "https://newsapi.org",
-    scorepulse: "https://webws.365scores.com",
 };
 
 const FORWARD_REQUEST_HEADERS = ["accept", "accept-language", "authorization", "content-type", "x-requested-with", "x-locale"];

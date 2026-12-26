@@ -35,6 +35,8 @@ export interface ProjectData extends ProjectItem {
     demoWidth?: number;
     /** Status bar / home indicator colors [top, bottom] for live apps without screenshots to sample from. */
     phoneBars?: [string, string];
+    /** Shown under the live app, e.g. to say that it runs on sample data. */
+    demoNote?: string;
 }
 
 export const projects: ProjectData[] = [
@@ -230,6 +232,7 @@ export const projects: ProjectData[] = [
         phoneBars: ["#0D1B2A", "#0C1927"],
         demoUrl: "/demos/scorepulse/index.html",
         demoWidth: 390,
+        demoNote: "This demo runs on sample data, not live scores.",
         coverImage: "/images/projects/scorepulse.png",
         screenshots: [
             "/images/projects/screenshots/scorepulse.png",

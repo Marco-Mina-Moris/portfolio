@@ -2462,6 +2462,9 @@ button {
   text-align: center;
 }
 
+/* Information rather than a hint, and it sits on the phone's glow, so it needs the strongest text color. */
+.phone-caption--note { color: var(--text); }
+
 .phone__iframe {
   position: absolute;
   top: 0;
@@ -2689,10 +2692,10 @@ button {
   .pd-phone .phone { --bezel: 8px; border-radius: 48px; }
   .pd-phone .phone__screen { border-radius: 40px; }
 
-  /* Arrows beside the phone, vertically centred on it; dots and hint hidden to save height. */
+  /* Arrows beside the phone, vertically centred on it; dots and hint hidden to save height (notes stay visible). */
   .pd-phone .phone-controls { display: contents; }
   .pd-phone .phone-dots,
-  .pd-phone .phone-caption { display: none; }
+  .pd-phone .phone-caption:not(.phone-caption--note) { display: none; }
 
   .pd-phone .phone-controls > .icon-btn {
     position: absolute;

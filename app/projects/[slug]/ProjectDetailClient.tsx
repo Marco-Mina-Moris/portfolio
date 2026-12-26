@@ -207,7 +207,7 @@ export default function ProjectDetailClient({ project }: { project: ProjectData 
                         <aside className={hasPhone ? "pd-aside pd-aside--phone" : "pd-aside"}>
                             {hasPhone ? (
                                 <Reveal className="pd-phone">
-                                    <PhoneMockup name={project.name} color={project.color} screens={screens} demoUrl={project.demoUrl} demoWidth={project.demoWidth} bars={project.phoneBars} />
+                                    <PhoneMockup name={project.name} color={project.color} screens={screens} demoUrl={project.demoUrl} demoWidth={project.demoWidth} bars={project.phoneBars} demoNote={project.demoNote} />
                                 </Reveal>
                             ) : (
                                 projectInfo
