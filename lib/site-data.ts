@@ -44,7 +44,6 @@ export const techStack = [
     "Laravel Sanctum",
     "Hive",
     "Google Maps",
-    "Paymob",
     "Arabic RTL",
     "Git & CI/CD",
 ];
@@ -106,7 +105,7 @@ export const experiences: Experience[] = [
             "Tested and debugged applications to ensure stability, performance, and a smooth user experience.",
             "Prepared applications for deployment on Google Play and the Apple App Store, currently in the testing phase.",
         ],
-        tags: ["Flutter", "Clean Architecture", "Riverpod", "Laravel API", "Paymob"],
+        tags: ["Flutter", "Clean Architecture", "Riverpod", "Laravel API"],
     },
     {
         period: "Jun 2026 — Sep 2026",

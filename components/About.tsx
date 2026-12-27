@@ -6,7 +6,7 @@ import { site } from "@/lib/site-data";
 const principles = [
     { Icon: Layers, title: "Scalable architecture", text: "Clean Architecture, MVVM, and the repository pattern — so features stay easy to add, test, and hand over." },
     { Icon: Palette, title: "Pixel-perfect UI", text: "Faithful translation of Figma mockups and brand identities into smooth, native-feeling interfaces." },
-    { Icon: ServerCog, title: "Real backends", text: "Production Laravel & REST APIs, Firebase, Supabase realtime, maps, and payment gateways like Paymob." },
+    { Icon: ServerCog, title: "Real backends", text: "Production Laravel & REST APIs, Firebase, Supabase realtime, and maps." },
     { Icon: Languages, title: "Arabic & English", text: "Bilingual apps with proper RTL/LTR mirroring, localization, and typography built in from day one." },
 ];
 

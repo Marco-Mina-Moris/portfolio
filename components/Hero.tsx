@@ -101,7 +101,7 @@ export default function Hero() {
                         <motion.p variants={fadeUp} className="hero__lead">
                             I&apos;m <strong>Marco Mina</strong>, a Flutter developer from Egypt, currently building mobile apps at {currentRole.company}.
                             I ship cross-platform apps for iOS &amp; Android — from pixel-perfect, bilingual UI to
-                            Clean Architecture, real REST backends, and payments.
+                            Clean Architecture and real REST backends.
                         </motion.p>
 
                         <motion.div variants={fadeUp} className="hero__actions">
