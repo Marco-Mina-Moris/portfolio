@@ -285,7 +285,7 @@ button {
 }
 
 .chip--tinted {
-  color: var(--c, var(--accent));
+  color: var(--c-text, var(--accent));
   border-color: color-mix(in srgb, var(--c, var(--accent)) 30%, transparent);
   background: color-mix(in srgb, var(--c, var(--accent)) 8%, transparent);
 }
@@ -1011,7 +1011,7 @@ button {
   font-size: 0.75rem;
 }
 
-.project-card__meta span:first-child { color: var(--c); }
+.project-card__meta span:first-child { color: var(--c-text); }
 
 .project-card__title {
   display: flex;
@@ -1690,7 +1690,7 @@ button {
 .feature__num {
   flex-shrink: 0;
   padding-top: 3px;
-  color: var(--c);
+  color: var(--c-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
@@ -2462,6 +2462,9 @@ button {
   text-align: center;
 }
 
+/* Information rather than a hint, and it sits on the phone's glow, so it needs the strongest text color. */
+.phone-caption--note { color: var(--text); }
+
 .phone__iframe {
   position: absolute;
   top: 0;
@@ -2683,16 +2686,19 @@ button {
     gap: 12px;
   }
 
+  /* The note under the phone needs another 24px when the tabs are there too. */
+  .pd-phone .phone-panel--tabs-note { --phone-w: min(var(--phone-max), calc((100svh - 160px + 26px) / 2.164)); }
+
   .pd-phone .phone-tabs .filter { min-height: 36px; padding: 6px 14px; }
 
   /* Slimmer bezel on desktop: a few more pixels for the app itself. */
   .pd-phone .phone { --bezel: 8px; border-radius: 48px; }
   .pd-phone .phone__screen { border-radius: 40px; }
 
-  /* Arrows beside the phone, vertically centred on it; dots and hint hidden to save height. */
+  /* Arrows beside the phone, vertically centred on it; dots and hint hidden to save height (notes stay visible). */
   .pd-phone .phone-controls { display: contents; }
   .pd-phone .phone-dots,
-  .pd-phone .phone-caption { display: none; }
+  .pd-phone .phone-caption:not(.phone-caption--note) { display: none; }
 
   .pd-phone .phone-controls > .icon-btn {
     position: absolute;

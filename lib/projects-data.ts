@@ -4,6 +4,8 @@ export interface ProjectItem {
     slug: string;
     name: string;
     color: string;
+    /** Lighter version of color for small text in the dark theme. Only needed when color is under 4.5:1 there. */
+    labelColor?: string;
     year: string;
     description: string;
     tech: string[];
@@ -33,6 +35,8 @@ export interface ProjectData extends ProjectItem {
     demoWidth?: number;
     /** Status bar / home indicator colors [top, bottom] for live apps without screenshots to sample from. */
     phoneBars?: [string, string];
+    /** Shown under the live app, e.g. to say that it runs on sample data. */
+    demoNote?: string;
 }
 
 export const projects: ProjectData[] = [
@@ -208,7 +212,7 @@ export const projects: ProjectData[] = [
             "/images/projects/screenshots/murshid.png",
         ],
         meshColors: ["rgba(37,99,235,0.8)", "rgba(11,30,60,0.6)", "rgba(59,130,246,0.4)"],
-        color: "#2563EB", label: "Education & Scheduling", year: "2026", name: "Murshid (مُرشد)",
+        color: "#2563EB", labelColor: "#3B82F6", label: "Education & Scheduling", year: "2026", name: "Murshid (مُرشد)",
         isFreelance: true,
         objectPosition: "top",
         description: "University scheduling & guidance app with bilingual AR/EN support, real-time professor alerts, Supabase backend, and MVVM architecture using Flutter & GetX.",
@@ -228,6 +232,7 @@ export const projects: ProjectData[] = [
         phoneBars: ["#0D1B2A", "#0C1927"],
         demoUrl: "/demos/scorepulse/index.html",
         demoWidth: 390,
+        demoNote: "This demo runs on sample data, not live scores.",
         coverImage: "/images/projects/scorepulse.png",
         screenshots: [
             "/images/projects/screenshots/scorepulse.png",
@@ -326,6 +331,7 @@ export const projects: ProjectData[] = [
         featured: false, github: "https://github.com/Marco-Mina-Moris/News.git",
         demoUrl: "/demos/news/index.html",
         demoWidth: 390,
+        demoNote: "Sample articles, not real news.",
         screens: ["01-home", "02-sports", "03-menu"].map((s) => `/images/projects/news/screens/${s}.webp`),
         features: [
             "News aggregation from multiple global sources via REST API",

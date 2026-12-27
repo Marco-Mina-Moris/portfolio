@@ -21,18 +21,20 @@ interface PhoneMockupProps {
     demoUrl?: string;
     demoWidth?: number;
     bars?: [string, string];
+    demoNote?: string;
 }
 
 type Mode = "screens" | "live";
 
-export default function PhoneMockup({ name, color, screens, demoUrl, demoWidth = DEFAULT_DEVICE_WIDTH, bars }: PhoneMockupProps) {
+export default function PhoneMockup({ name, color, screens, demoUrl, demoWidth = DEFAULT_DEVICE_WIDTH, bars, demoNote }: PhoneMockupProps) {
     const hasScreens = screens.length > 0;
     // The running app is the point; screenshots are the fallback (and the only option without a web build).
     const [mode, setMode] = useState<Mode>(demoUrl ? "live" : "screens");
+    const hasTabs = hasScreens && !!demoUrl;
 
     return (
-        <div className="phone-panel" style={{ "--c": color } as React.CSSProperties}>
-            {hasScreens && demoUrl && (
+        <div className={`phone-panel${hasTabs && demoNote ? " phone-panel--tabs-note" : ""}`} style={{ "--c": color } as React.CSSProperties}>
+            {hasTabs && (
                 <div className="filters phone-tabs" role="tablist" aria-label={`${name} preview mode`}>
                     {(["live", "screens"] as const).map((m) => (
                         <button
@@ -50,7 +52,7 @@ export default function PhoneMockup({ name, color, screens, demoUrl, demoWidth =
                 </div>
             )}
 
-            {mode === "screens" ? <ScreensView name={name} screens={screens} /> : <LiveView name={name} demoUrl={demoUrl!} width={demoWidth} poster={screens[0]} bars={bars} />}
+            {mode === "screens" ? <ScreensView name={name} screens={screens} /> : <LiveView name={name} demoUrl={demoUrl!} width={demoWidth} poster={screens[0]} bars={bars} note={demoNote} />}
         </div>
     );
 }
@@ -216,7 +218,7 @@ function ScreensView({ name, screens }: { name: string; screens: string[] }) {
 const AUTO_LAUNCH_MIN_WIDTH = 1024;
 const FIRST_FRAME_TIMEOUT = 20000;
 
-function LiveView({ name, demoUrl, width, poster, bars }: { name: string; demoUrl: string; width: number; poster?: string; bars?: [string, string] }) {
+function LiveView({ name, demoUrl, width, poster, bars, note }: { name: string; demoUrl: string; width: number; poster?: string; bars?: [string, string]; note?: string }) {
     const screenRef = useRef<HTMLDivElement>(null);
     const [run, setRun] = useState(0); // 0 = not launched yet; bumping it remounts the iframe (restart)
     const [ready, setReady] = useState(false);
@@ -323,6 +325,7 @@ function LiveView({ name, demoUrl, width, poster, bars }: { name: string; demoUr
                     </AnimatePresence>
                 </div>
             </PhoneFrame>
+            {note && <p className="phone-caption phone-caption--note">{note}</p>}
         </>
     );
 }

@@ -25,7 +25,7 @@ export default function ProjectCard({ project, sizes = "(min-width: 1280px) 600p
         <MotionLink
             href={`/projects/${project.slug}`}
             className="project-card"
-            style={{ ...tilt.style, ["--c" as string]: project.color }}
+            style={{ ...tilt.style, ["--c" as string]: project.color, ["--c-text" as string]: project.labelColor ?? project.color }}
             {...tilt.handlers}
         >
             <motion.span className="project-card__light" style={{ background: tilt.light }} aria-hidden="true" />

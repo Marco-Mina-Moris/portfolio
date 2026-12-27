@@ -5,14 +5,32 @@ import { Moon, Sun } from "lucide-react";
 export type Theme = "light" | "dark";
 export const THEME_KEY = "theme";
 
+/** Colour of the mobile browser's bar in each theme. Same values as --bg in globals.css. */
+const THEME_COLORS: Record<Theme, string> = { dark: "#050505", light: "#F7F7F5" };
+
 /**
- * Runs in <head> before first paint: dark for everyone, unless the visitor chose light before.
- * Keeps the page from flashing the wrong theme on load.
+ * Runs before first paint: dark for everyone, unless the visitor chose light before.
+ * Keeps the page and the mobile browser's bar from flashing the wrong theme on load.
+ *
+ * The theme-color tag is created here, not in Next's viewport export, which can only hold one fixed value
+ * and is managed by React.
  */
-export const themeInitScript = `(function(){try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})();`;
+export const themeInitScript = `(function(){var t="dark";try{if(localStorage.getItem("${THEME_KEY}")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t;var m=document.createElement("meta");m.name="theme-color";m.content=t==="light"?"${THEME_COLORS.light}":"${THEME_COLORS.dark}";document.head.appendChild(m)})();`;
+
+/** Switches the page and the mobile browser's bar to a theme. */
+function showTheme(theme: Theme) {
+    document.documentElement.dataset.theme = theme;
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = "theme-color";
+        document.head.appendChild(meta);
+    }
+    meta.content = THEME_COLORS[theme];
+}
 
 function applyTheme(next: Theme) {
-    document.documentElement.dataset.theme = next;
+    showTheme(next);
     try {
         localStorage.setItem(THEME_KEY, next);
     } catch {
@@ -21,19 +39,18 @@ function applyTheme(next: Theme) {
 }
 
 /**
- * If React has to rebuild the page while hydrating, it drops the data-theme that the inline script set.
+ * If React has to rebuild the page while hydrating, it drops the data-theme and theme-color that the inline script set.
  * Runs on mount to put the visitor's theme back before the next paint.
  */
 export function restoreTheme() {
-    const root = document.documentElement;
-    if (root.dataset.theme) return;
+    if (document.documentElement.dataset.theme && document.querySelector('meta[name="theme-color"]')) return;
     let saved: string | null = null;
     try {
         saved = localStorage.getItem(THEME_KEY);
     } catch {
         /* storage blocked: stay on the dark default */
     }
-    root.dataset.theme = saved === "light" ? "light" : "dark";
+    showTheme(saved === "light" ? "light" : "dark");
 }
 
 /** Sun/moon button. Both icons are rendered and CSS shows the right one, so server and client markup match. */

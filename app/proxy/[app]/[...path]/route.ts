@@ -9,14 +9,12 @@ const UPSTREAMS: Record<string, string> = {
     "acta-chemical": "https://admin.acta-chemical.com",
     "bright-star": "https://admin.brightstar-egy.com",
     daniella: "https://admin.daniella-eg.com",
-    news: "https://newsapi.org",
-    scorepulse: "https://webws.365scores.com",
 };
 
 const FORWARD_REQUEST_HEADERS = ["accept", "accept-language", "authorization", "content-type", "x-requested-with", "x-locale"];
 const FORWARD_RESPONSE_HEADERS = ["content-type", "cache-control", "etag", "last-modified", "expires"];
 
-// Some upstreams (e.g. NewsAPI) reject requests without a user agent or with a browser Origin.
+// Some upstreams reject requests without a user agent or with a browser Origin.
 const USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36";
 
 export const dynamic = "force-dynamic";

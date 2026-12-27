@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
 };
 
+// The theme-color tag is set by themeInitScript, because it follows the visitor's theme.
 export const viewport: Viewport = {
-  themeColor: "#050505",
   colorScheme: "dark",
 };
 
