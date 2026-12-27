@@ -93,27 +93,27 @@ Real-time football scores app with dual-API architecture (365Scores + API-Footba
 
 ### Food Delivery App
 
-Full-featured food delivery app with Firebase Auth (Email, Google, Facebook), Google Maps live tracking, and online payment integration.
+Food ordering app with Firebase Auth (Email, Google), restaurant and category browsing, and a cart. The payment, order history, and tracking screens are UI prototypes.
 
 **Stack:** Flutter, Firebase, Google Maps, Dio, Cubit, MVVM
 
 ### Shoply
 
-E-commerce app with product browsing, cart management, Stripe payment, and order tracking built on Clean Architecture.
+E-commerce app with a product catalog, shopping cart, and user accounts, built with a REST API and Cubit state management.
 
-**Stack:** Flutter, BLoC, Stripe, Hive, Clean Architecture
+**Stack:** Flutter, REST API, Cubit, Hive
 
 ### Evently
 
-Event management and booking app with Firebase backend, QR code ticketing, and real-time event updates.
+Event scheduler with a Firebase backend, light and dark modes, and an Arabic/English switch that covers part of the interface.
 
-**Stack:** Flutter, Firebase, BLoC, Clean Architecture
+**Stack:** Flutter, Firebase, Provider, Localization
 
 ### News App
 
-Curated news reader with category filtering, bookmarking, and a clean reading experience powered by NewsAPI.
+News reader that fetches headlines from NewsAPI and lets you browse them by category and source.
 
-**Stack:** Flutter, REST API, Cubit, Dio, MVVM
+**Stack:** Flutter, Dart, HTTP, REST API
 
 ---
 

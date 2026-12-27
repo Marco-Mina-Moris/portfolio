@@ -26,7 +26,7 @@ export default function Projects() {
                     index="02"
                     eyebrow="Selected work"
                     title={<>Apps I&apos;ve designed, built <span className="grad">&amp; shipped.</span></>}
-                    description="Client apps delivered with Marketopia alongside freelance and personal products — each built with Clean Architecture and a real backend."
+                    description="Client apps delivered with Marketopia alongside freelance and personal products, all built with Flutter."
                 />
 
                 <Reveal>
